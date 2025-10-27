@@ -1,0 +1,5 @@
+/target
+notes.txt
+connections.db*
+.sqlx
+.DS_Store

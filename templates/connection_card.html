@@ -1,0 +1,21 @@
+<div id="conn-card-{{ conn.id }}"
+    class="box {% if selected_connection_id == conn.id %}has-background-info-light{% endif %}"
+    hx-get="/select/{{ conn.id }}" hx-target="#service-page" hx-swap="outerHTML" style="cursor:pointer;" hx-disinherit="*">
+    <p><strong>{{ conn.name }}</strong> ({{ conn.type | default(value="Unknown") }})</p>
+    <p><em>{{ conn.url }}:{{ conn.port }}</em></p>
+    <p>Status:
+        {% if conn.connected %}
+        <span class="tag is-success">Connected</span>
+        {% else %}
+        <span class="tag is-danger">Not Connected</span>
+        {% endif %}
+    </p>
+    <form>
+        <input type="hidden" name="id" value="{{ conn.id }}">
+        <input type="hidden" name="user_id" value="user123">
+        <input type="hidden" name="selected_connection_id" value="{{ selected_connection_id | default(value="") }}">
+        <button class="button is-small is-link mt-2" type="submit" hx-trigger="click consume" hx-post="/toggle" hx-target="#conn-card-{{ conn.id }}" hx-swap="outerHTML">
+            {% if conn.connected %}Disconnect{% else %}Connect{% endif %}
+        </button>
+    </form>
+</div>

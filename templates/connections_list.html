@@ -1,0 +1,8 @@
+{# This is a single-line comment in a Tera template #}
+<div class="list">
+    <h1 class="title">Connections</h1>
+    <a class="button is-link mt-3 mb-5" href="/add-connection">Add Connection</a>
+    {% for conn in connections %}
+        {% include "connection_card.html" %}
+    {% endfor %}
+</div>

@@ -1,0 +1,14 @@
+<script>
+    // Data injection example
+    let connections = '{{ connections | json_encode | safe }}';
+    console.log(JSON.parse(connections));
+</script>
+<div id="service-page" class="columns">
+    <div class="column is-one-third">
+        <div id="connections-list">
+            {% include "connections_list.html" %}
+        </div>
+    </div>
+
+    {% include "query_panel.html" %}
+</div>

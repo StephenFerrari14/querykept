@@ -1,0 +1,10 @@
+<div class="column">
+    <h1 class="title">Query Editor</h1>
+    <form>
+        <input type="hidden" name="connection_id" value="{{ selected_connection_id | default(value="") }}">
+        <input type="hidden" name="selected_connection_id" value="{{ selected_connection_id | default(value="") }}">
+        <textarea class="textarea" name="query" rows="15" placeholder="Enter your query here..."></textarea>
+        <button class="button is-primary mt-3" hx-post="/save-note" hx-target="#query-results-panel">Query</button>
+    </form>
+    {% include "results_panel.html" %}
+</div>

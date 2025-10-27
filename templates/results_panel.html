@@ -1,0 +1,31 @@
+<div id="query-results-panel" class="mt-5">
+    <h2 class="subtitle">Results</h2>
+    {% if external_result %}
+    <table class="table is-striped is-fullwidth">
+         <thead>
+            <tr>
+                {% for h in headers %}
+                <th>{{ h }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in external_result %}
+            <tr>
+                {% for col in row %}
+                <td>
+                    {{ col }}
+                </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% elif error %}
+    <div class="notification is-danger">
+        {{ error }}
+    </div>
+    {% else %}
+    <p>No results to display.</p>
+    {% endif %}
+</div>
